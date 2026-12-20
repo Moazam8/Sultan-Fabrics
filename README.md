@@ -2,7 +2,11 @@
 
 Offline single-computer shop management in Pakistani rupees. No account or database installation needed. All fonts and icons are local.
 
-## Windows 10 and 11
+## Standalone browser edition
+
+Save Agenda.html to a permanent folder and open it in a normal Edge or Chrome window. No installation required. Use one tab and the same browser profile and path each time. Records are in IndexedDB, separate from the HTML and Python edition. Private browsing, clearing browser data or moving the file can cause loss of access. In Settings download a daily backup to another drive. Restore trusted backup accepts an Agenda JSON export or shop.json and replaces current records. Rebuild the single file after source edits with python3 bundle.py.
+
+## Optional Python edition for Windows 10 and 11
 
 Download the ZIP, select Extract All and double-click **Install Agenda** (Windows Command Script). Close any running Agenda server before installing updates. Setup uses an existing Python 3.9+ or requests Python 3.13 through Windows Package Manager. If winget is unavailable, install Python manually with the launcher and retry. Setup copies the app to %LOCALAPPDATA%\Programs\Agenda and creates the Agenda desktop shortcut. Keep the console open while working. Shop files stay in your home folder.
 

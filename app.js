@@ -89,7 +89,7 @@ async function save(change, after) {
     const next = structuredClone(db);
     change(next);
     next.revision++;
-    const r = await fetch("/records", {
+    const r = standalone ? await offlineStore.write(next,db.revision) : await fetch("/records", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(next),
@@ -134,7 +134,7 @@ function render() {
           btn(p, `go(${i})`, symbols[i], "nav " + (page === i ? "active" : "")),
       )
       .join("") +
-    `<div class="store row">${badge("store")}<b>${esc(db.shop)}<small>Local storage</small></b></div>`;
+    `<div class="store row">${badge("store")}<b>${esc(db.shop)}<small>${standalone?"Browser storage":"Local storage"}</small></b></div>`;
   $("header").innerHTML =
     btn("", "document.body.classList.toggle('fold')", "panel-left", "plain") +
     `<span class="rule"></span>${pages[page]}<span class="row date">${icon("calendar-days")}${new Date().toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" })}</span><span class="rule"></span>` +
@@ -918,7 +918,7 @@ function settings() {
     ) +
     panel(
       "Backup",
-      "<p>Local files are in AgendaData in your home folder. Keep a backup on a separate drive.</p>" +
+      (standalone ? '<p>Records stay in this browser profile at this file location. Download a backup daily and before moving the file or clearing browser data.</p><label class="block">Restore trusted backup<input type="file" accept=".json" onchange="restoreBackup(this)"></label>' : "<p>Local files are in AgendaData in your home folder. Keep a backup on a separate drive.</p>") +
         btn(
           "Download backup",
           "download('Agenda-'+date()+'.json',JSON.stringify(db))",
@@ -934,15 +934,17 @@ function settings() {
       save((d) => Object.assign(d, { ...f, shop: f.shop.trim() }));
   };
 }
+const standalone = typeof offlineStore !== "undefined";
 async function init() {
   try {
+    if (standalone) { db = await offlineStore.read() || db; render(); return; }
     let response = await fetch("/records");
     if (!response.ok) throw Error();
     db = (await response.json()) || db;
     render();
   } catch {
     area.textContent =
-      "Unable to load shop records. Start Agenda.py and use the browser window it opens.";
+      standalone ? "Cannot open browser storage. Use a normal Edge or Chrome window with storage enabled." : "Unable to load shop records. Start Agenda.py and use the browser window it opens.";
   }
 }
 init();
