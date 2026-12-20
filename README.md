@@ -2,7 +2,11 @@
 
 Offline single-computer shop management in Pakistani rupees. No account or database installation needed. All fonts and icons are local.
 
-## Start
+## Windows 10 and 11
+
+Download the ZIP, select Extract All and double-click **Install Agenda** (Windows Command Script). Close any running Agenda server before installing updates. Setup uses an existing Python 3.9+ or requests Python 3.13 through Windows Package Manager. If winget is unavailable, install Python manually with the launcher and retry. Setup copies the app to %LOCALAPPDATA%\Programs\Agenda and creates the Agenda desktop shortcut. Keep the console open while working. Shop files stay in your home folder.
+
+## Manual start
 
 1. Install Python 3.9 or later. On Windows enable the Python launcher or add Python to PATH.
 2. Download and extract the entire repository. On Windows double-click Agenda.bat. For a desktop shortcut, right-click the batch file and choose Send to → Desktop (create shortcut). On macOS or Linux run `python3 Agenda.py` in this folder.
